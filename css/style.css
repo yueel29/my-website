@@ -94,9 +94,9 @@ body {
   line-height: 1.7;
   overflow-x: hidden;
   position: relative;
-  background-image: url('../images/decorations/tulip-pattern.svg');
+  background-image: url('../images/decorations/tulip-pattern.svg?v=tulip-bloom');
   background-repeat: repeat;
-  background-size: 120px 120px;
+  background-size: 180px 180px;
 }
 
 /* Canvas for falling petals */
@@ -801,6 +801,44 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   pointer-events: none;
 }
 
+.hero-tulip-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-tulip-decoration {
+  position: absolute;
+  height: auto;
+  opacity: 0.13;
+  filter: drop-shadow(0 12px 18px rgba(60, 9, 108, 0.16));
+}
+
+.hero-tulip-decoration-left {
+  top: 12%;
+  left: 2%;
+  width: clamp(100px, 13vw, 180px);
+  transform: rotate(-18deg);
+}
+
+.hero-tulip-decoration-right {
+  right: 3%;
+  bottom: 8%;
+  width: clamp(88px, 11vw, 150px);
+  opacity: 0.11;
+  transform: rotate(17deg);
+}
+
+.hero-tulip-decoration-corner {
+  top: 7%;
+  right: 30%;
+  width: clamp(100px, 13vw, 170px);
+  opacity: 0.1;
+  transform: rotate(12deg);
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -1003,15 +1041,34 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   width: 100%;
   max-width: 440px;
   transform-origin: center 65%;
+  perspective: 900px;
+  transform-style: preserve-3d;
   transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.hero-bouquet-frame::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  bottom: 3%;
+  width: 64%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(60, 9, 108, 0.34) 0%, rgba(123, 44, 191, 0.12) 48%, transparent 72%);
+  filter: blur(7px);
+  transform: translateZ(-30px);
+  animation: bouquetShadow 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .hero-bouquet-img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 20px 30px rgba(123, 44, 191, 0.25));
+  filter: drop-shadow(0 22px 24px rgba(60, 9, 108, 0.28)) drop-shadow(0 8px 10px rgba(123, 44, 191, 0.16));
   animation: floatBouquet 5s ease-in-out infinite;
   transition: filter 450ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1719,6 +1776,59 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
     -57vw 48vh 0 -1px rgba(255, 255, 255, 0.84);
 }
 
+.photo-animation-clotheslines {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.photo-animation-clothesline {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  height: 0;
+  border-bottom: 4px solid #765487;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 2px rgba(60, 9, 108, 0.24));
+  transform: rotate(var(--line-tilt, 0deg));
+}
+
+.photo-animation-clothesline::before,
+.photo-animation-clothesline::after {
+  position: absolute;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(95, 68, 112, 0.58);
+  border-radius: 50%;
+  background: #f8effe;
+  content: "";
+}
+
+.photo-animation-clothesline::before {
+  left: -5px;
+}
+
+.photo-animation-clothesline::after {
+  right: -5px;
+}
+
+.photo-animation-clothesline-one {
+  top: 12%;
+  --line-tilt: -0.5deg;
+}
+
+.photo-animation-clothesline-two {
+  top: 43%;
+  --line-tilt: 0.6deg;
+}
+
+.photo-animation-clothesline-three {
+  top: 72%;
+  --line-tilt: -0.35deg;
+}
+
 .photo-animation-garden {
   position: absolute;
   inset: 0;
@@ -1785,7 +1895,7 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
 
 .photo-animation-item {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   top: var(--photo-y);
   left: var(--photo-x);
   width: clamp(64px, var(--photo-size, 88px), 112px);
@@ -1796,8 +1906,47 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 12px 28px rgba(60, 9, 108, 0.24);
-  animation: scatteredPhotoFloat 3.4s ease-in-out var(--float-delay, 0s) infinite;
-  transform: translate(-50%, -50%) rotate(var(--photo-rotation, 0deg));
+  animation: hangingPhotoSway 3.4s ease-in-out var(--float-delay, 0s) infinite;
+  transform: translateX(-50%) rotate(var(--photo-rotation, 0deg));
+  transform-origin: 50% -28px;
+}
+
+.photo-animation-hanger {
+  position: absolute;
+  z-index: 8;
+  top: -28px;
+  left: 50%;
+  width: 26px;
+  height: 28px;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.photo-animation-hanger::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #a678bc, #ead3f2 55%, #7d5395);
+  box-shadow: 0 2px 3px rgba(60, 9, 108, 0.28);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.photo-animation-pin {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 17px;
+  height: 20px;
+  border: 2px solid rgba(89, 54, 107, 0.72);
+  border-radius: 5px 5px 7px 7px;
+  background: linear-gradient(90deg, #7d4b99 0 38%, #d1a7e2 39% 58%, #9c62b6 59% 100%);
+  box-shadow: 0 4px 7px rgba(60, 9, 108, 0.28);
+  transform: translateX(-50%) rotate(var(--pin-rotation, 0deg));
 }
 
 .photo-animation-item img {
@@ -1855,12 +2004,12 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   color: #fff;
 }
 
-@keyframes scatteredPhotoFloat {
+@keyframes hangingPhotoSway {
   0%, 100% {
-    transform: translate(-50%, -50%) rotate(var(--photo-rotation, 0deg));
+    transform: translateX(-50%) rotate(calc(var(--photo-rotation, 0deg) - 1.8deg));
   }
   50% {
-    transform: translate(-50%, calc(-50% - 12px)) rotate(var(--photo-rotation, 0deg)) scale(1.05);
+    transform: translateX(-50%) rotate(calc(var(--photo-rotation, 0deg) + 1.8deg));
   }
 }
 
@@ -2394,6 +2543,96 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   position: relative;
 }
 
+.about-section,
+.carousel-section,
+.video-section,
+.reasons-section,
+.memories-section,
+.letter-section,
+.footer-section {
+  isolation: isolate;
+  --section-corner-position: left -30px top -28px;
+  --section-bloom-position: right 4% bottom 3%;
+}
+
+.carousel-section {
+  --section-corner-position: right -30px top -28px;
+  --section-bloom-position: left 4% bottom 3%;
+}
+
+.video-section {
+  --section-corner-position: left -30px bottom -28px;
+  --section-bloom-position: right 5% top 5%;
+}
+
+.reasons-section {
+  --section-corner-position: right -30px bottom -28px;
+  --section-bloom-position: left 4% top 5%;
+}
+
+.letter-section {
+  --section-corner-position: right -30px top -28px;
+  --section-bloom-position: left 4% bottom 3%;
+}
+
+.about-section::before,
+.carousel-section::before,
+.video-section::before,
+.reasons-section::before,
+.memories-section::before,
+.letter-section::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url('../images/decorations/tulip-pattern.svg?v=tulip-bloom') repeat;
+  background-size: 190px 190px;
+  content: "";
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.about-section::after,
+.carousel-section::after,
+.video-section::after,
+.reasons-section::after,
+.memories-section::after,
+.letter-section::after,
+.footer-section::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    url('../images/decorations/tulip-corner.svg'),
+    url('../images/decorations/purple-tulip.svg');
+  background-repeat: no-repeat;
+  background-position:
+    var(--section-corner-position, left -30px top -28px),
+    var(--section-bloom-position, right 4% bottom 3%);
+  background-size:
+    clamp(120px, 15vw, 200px),
+    clamp(78px, 10vw, 132px);
+  content: "";
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.footer-section::after {
+  background-image:
+    url('../images/decorations/tulip-corner.svg'),
+    url('../images/decorations/purple-tulip.svg'),
+    url('../images/decorations/tulip-pattern.svg?v=tulip-bloom');
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-position:
+    var(--section-corner-position, left -30px top -28px),
+    var(--section-bloom-position, right 4% bottom 3%),
+    0 0;
+  background-size:
+    clamp(120px, 15vw, 200px),
+    clamp(78px, 10vw, 132px),
+    190px 190px;
+  opacity: 0.22;
+}
+
 .envelope-stage {
   max-width: 760px;
   margin: 0 auto;
@@ -2797,6 +3036,11 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
 @keyframes floatBouquet {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
+}
+
+@keyframes bouquetShadow {
+  0%, 100% { transform: scaleX(1) translateZ(-30px); opacity: 0.72; }
+  50% { transform: scaleX(0.82) translateZ(-30px); opacity: 0.48; }
 }
 
 @keyframes pulseBadge {
@@ -3531,10 +3775,31 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
     border-radius: 16px;
   }
 
+  .photo-animation-clothesline {
+    left: 4%;
+    width: 92%;
+  }
+
   .photo-animation-item {
     width: clamp(42px, var(--photo-size, 52px), 64px);
     padding: 3px;
     border-radius: 10px;
+  }
+
+  .photo-animation-hanger {
+    top: -22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .photo-animation-hanger::before {
+    height: 15px;
+  }
+
+  .photo-animation-pin {
+    top: 6px;
+    width: 14px;
+    height: 16px;
   }
 
   .photo-animation-item img,

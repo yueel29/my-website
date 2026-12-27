@@ -4,6 +4,24 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const bouquetFrame = document.querySelector('.hero-bouquet-frame');
+  const canTiltBouquet = bouquetFrame
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canTiltBouquet) {
+    bouquetFrame.addEventListener('pointermove', (event) => {
+      const bounds = bouquetFrame.getBoundingClientRect();
+      const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      bouquetFrame.style.transform = `translateY(-8px) rotateX(${-offsetY * 7}deg) rotateY(${offsetX * 9}deg) scale(1.025)`;
+    });
+
+    bouquetFrame.addEventListener('pointerleave', () => {
+      bouquetFrame.style.removeProperty('transform');
+    });
+  }
+
   const welcomeScreen = document.getElementById('welcome-screen');
   const welcomeEnvelope = document.getElementById('welcome-envelope');
   const welcomePetalBurst = document.getElementById('welcome-petal-burst');
@@ -326,22 +344,35 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!animationPhotosCreated || !animationStage) return;
 
       const compactLayout = window.matchMedia('(max-width: 560px)').matches;
-      const columns = compactLayout ? 4 : 5;
-      const columnStep = compactLayout ? 23.3 : 18.5;
-      const firstColumn = compactLayout ? 15 : 13;
-      const rowStep = compactLayout ? 17 : 18.5;
-      const firstRow = compactLayout ? 16 : 20.5;
+      const rowCounts = [7, 7, 6];
+      const lineLevels = [12, 43, 72];
+      const stageHeight = animationStage.getBoundingClientRect().height;
+      if (stageHeight === 0) return;
 
-      Array.from(animationStage.children).forEach((photo, index) => {
-        const column = index % columns;
-        const row = Math.floor(index / columns);
-        const horizontalJitter = ((index * 7) % 9 - 4) * (compactLayout ? 0.6 : 1.35);
-        const verticalJitter = ((index * 5) % 9 - 4) * (compactLayout ? 0.7 : 1.2);
+      Array.from(animationStage.querySelectorAll('.photo-animation-item')).forEach((photo, index) => {
+        let row = 0;
+        let column = index;
+        if (index >= rowCounts[0]) {
+          row = 1;
+          column = index - rowCounts[0];
+        }
+        if (index >= rowCounts[0] + rowCounts[1]) {
+          row = 2;
+          column = index - rowCounts[0] - rowCounts[1];
+        }
 
-        photo.style.setProperty('--photo-x', `${firstColumn + column * columnStep + horizontalJitter}%`);
-        photo.style.setProperty('--photo-y', `${firstRow + row * rowStep + verticalJitter}%`);
-        photo.style.setProperty('--photo-rotation', `${((index * 17) % 31) - 15}deg`);
-        photo.style.setProperty('--photo-size', `${compactLayout ? 42 + ((index * 9) % 21) : 76 + ((index * 13) % 28)}px`);
+        const count = rowCounts[row];
+        const columnStep = 80 / (count - 1);
+        const horizontalJitter = ((index * 7) % 9 - 4) * (compactLayout ? 0.25 : 0.7);
+        const photoSize = compactLayout ? 38 + ((index * 7) % 18) : 72 + ((index * 11) % 26);
+        const hangerLength = compactLayout ? 22 : 28;
+        const photoLevel = lineLevels[row] + (hangerLength / stageHeight * 100);
+
+        photo.style.setProperty('--photo-x', `${10 + column * columnStep + horizontalJitter}%`);
+        photo.style.setProperty('--photo-y', `${photoLevel}%`);
+        photo.style.setProperty('--photo-rotation', `${((index * 17) % 13) - 6}deg`);
+        photo.style.setProperty('--pin-rotation', `${((index * 11) % 17) - 8}deg`);
+        photo.style.setProperty('--photo-size', `${photoSize}px`);
         photo.style.setProperty('--float-delay', `${-((index % 7) * 0.35)}s`);
       });
     }
@@ -354,6 +385,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const photo = document.createElement('figure');
         photo.className = 'photo-animation-item';
         photo.setAttribute('aria-label', `Photo ${photoNumber} of ${totalPhotos}`);
+
+        const hanger = document.createElement('span');
+        hanger.className = 'photo-animation-hanger';
+        hanger.setAttribute('aria-hidden', 'true');
+        const pin = document.createElement('span');
+        pin.className = 'photo-animation-pin';
+        hanger.appendChild(pin);
 
         const image = document.createElement('img');
         image.alt = `Photo ${photoNumber} of my baby`;
@@ -369,20 +407,18 @@ document.addEventListener('DOMContentLoaded', () => {
         fallback.textContent = `Photo ${String(photoNumber).padStart(2, '0')}`;
         fallback.setAttribute('aria-hidden', 'true');
 
-        photo.append(image, fallback);
+        photo.append(hanger, image, fallback);
         animationStage.appendChild(photo);
         image.src = `images/photos/${file}`;
       });
 
       animationPhotosCreated = true;
-      layoutAnimationPhotos();
     }
 
     function openPhotoAnimation() {
       if (!animationModal || !animationStage || !animationClose || !motionToggle) return;
 
       createAnimationPhotos();
-      layoutAnimationPhotos();
       animationReturnFocus = document.activeElement;
       animationStage.classList.remove('is-paused');
       motionToggle.setAttribute('aria-pressed', 'false');
@@ -390,7 +426,10 @@ document.addEventListener('DOMContentLoaded', () => {
       animationModal.classList.add('is-open');
       animationModal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('photo-animation-open');
-      window.requestAnimationFrame(() => animationClose.focus());
+      window.requestAnimationFrame(() => {
+        layoutAnimationPhotos();
+        animationClose.focus();
+      });
     }
 
     function closePhotoAnimation() {

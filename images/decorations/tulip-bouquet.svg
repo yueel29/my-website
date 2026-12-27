@@ -29,6 +29,18 @@
       <stop offset="60%" stop-color="#D8B4F8"/>
       <stop offset="100%" stop-color="#F5D9F2"/>
     </linearGradient>
+    <radialGradient id="bqPetalVolume" cx="32%" cy="18%" r="78%">
+      <stop offset="0%" stop-color="#F1C8FF"/>
+      <stop offset="28%" stop-color="#CDA4EB"/>
+      <stop offset="68%" stop-color="#9D55CA"/>
+      <stop offset="100%" stop-color="#4A176F"/>
+    </radialGradient>
+    <linearGradient id="bqLeafDepth" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1F3D2A"/>
+      <stop offset="48%" stop-color="#557E54"/>
+      <stop offset="78%" stop-color="#86AD82"/>
+      <stop offset="100%" stop-color="#C1DDBA"/>
+    </linearGradient>
     <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#9D4EDD"/>
       <stop offset="40%" stop-color="#D8B4F8"/>
@@ -43,9 +55,17 @@
       <feGaussianBlur stdDeviation="8" result="blur"/>
       <feComposite in="SourceGraphic" in2="blur" operator="over"/>
     </filter>
+    <filter id="bqFlowerShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="7" dy="10" stdDeviation="7" flood-color="#351050" flood-opacity="0.38"/>
+      <feDropShadow dx="-3" dy="-2" stdDeviation="2" flood-color="#FFFFFF" flood-opacity="0.18"/>
+    </filter>
+    <filter id="bqSoftShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="5" dy="8" stdDeviation="5" flood-color="#351050" flood-opacity="0.32"/>
+    </filter>
   </defs>
 
   <ellipse cx="300" cy="220" rx="220" ry="180" fill="url(#bouquetGlow)"/>
+  <ellipse cx="300" cy="610" rx="145" ry="22" fill="#351050" opacity="0.16"/>
 
   <!-- Stems gathered -->
   <g stroke="url(#bqStem)" stroke-width="9" stroke-linecap="round">
@@ -59,13 +79,15 @@
   </g>
 
   <!-- Large lush leaves -->
-  <path d="M280,480 C190,440 100,350 90,220 C130,290 200,380 285,440 Z" fill="url(#bqLeaf)" opacity="0.95"/>
-  <path d="M320,480 C410,440 500,350 510,220 C470,290 400,380 315,440 Z" fill="url(#bqLeaf)" opacity="0.95"/>
-  <path d="M290,470 C240,410 180,310 200,180 C230,270 270,360 295,440 Z" fill="url(#bqLeaf)" opacity="0.85"/>
-  <path d="M310,470 C360,410 420,310 400,180 C370,270 330,360 305,440 Z" fill="url(#bqLeaf)" opacity="0.85"/>
+  <path d="M280,480 C190,440 100,350 90,220 C130,290 200,380 285,440 Z" fill="url(#bqLeafDepth)" filter="url(#bqSoftShadow)"/>
+  <path d="M320,480 C410,440 500,350 510,220 C470,290 400,380 315,440 Z" fill="url(#bqLeafDepth)" filter="url(#bqSoftShadow)"/>
+  <path d="M290,470 C240,410 180,310 200,180 C230,270 270,360 295,440 Z" fill="url(#bqLeafDepth)" filter="url(#bqSoftShadow)"/>
+  <path d="M310,470 C360,410 420,310 400,180 C370,270 330,360 305,440 Z" fill="url(#bqLeafDepth)" filter="url(#bqSoftShadow)"/>
+  <path d="M92,225 C145,310 205,382 282,438" fill="none" stroke="#C9E2C4" stroke-width="3" stroke-linecap="round" opacity="0.42"/>
+  <path d="M508,225 C455,310 395,382 318,438" fill="none" stroke="#C9E2C4" stroke-width="3" stroke-linecap="round" opacity="0.42"/>
 
   <!-- TULIP 1 (Far Left - Deep Violet) -->
-  <g transform="translate(140, 200) rotate(-22) scale(0.68)">
+  <g transform="translate(140, 200) rotate(-22) scale(0.68)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,40 50,30 C75,40 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C0,140 -15,80 5,45 C25,18 45,30 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C100,140 115,80 95,45 C75,18 55,30 50,150 Z" fill="url(#bqMed)"/>
@@ -73,7 +95,7 @@
   </g>
 
   <!-- TULIP 2 (Far Right - Deep Violet) -->
-  <g transform="translate(410, 200) rotate(22) scale(0.68)">
+  <g transform="translate(410, 200) rotate(22) scale(0.68)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,40 50,30 C75,40 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C0,140 -15,80 5,45 C25,18 45,30 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C100,140 115,80 95,45 C75,18 55,30 50,150 Z" fill="url(#bqMed)"/>
@@ -81,7 +103,7 @@
   </g>
 
   <!-- TULIP 3 (Mid Left - Soft Lilac) -->
-  <g transform="translate(200, 130) rotate(-11) scale(0.8)">
+  <g transform="translate(200, 130) rotate(-11) scale(0.8)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,40 50,30 C75,40 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C-5,140 -15,75 8,40 C28,15 48,25 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C105,140 115,75 92,40 C72,15 52,25 50,150 Z" fill="url(#bqMed)"/>
@@ -89,7 +111,7 @@
   </g>
 
   <!-- TULIP 4 (Mid Right - Soft Pinkish Lavender) -->
-  <g transform="translate(350, 130) rotate(11) scale(0.8)">
+  <g transform="translate(350, 130) rotate(11) scale(0.8)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,40 50,30 C75,40 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C-5,140 -15,75 8,40 C28,15 48,25 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C105,140 115,75 92,40 C72,15 52,25 50,150 Z" fill="url(#bqMed)"/>
@@ -97,7 +119,7 @@
   </g>
 
   <!-- TULIP 5 (Top Center Crown - Glorious Radiant Lavender) -->
-  <g transform="translate(265, 75) scale(0.85)">
+  <g transform="translate(265, 75) scale(0.85)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,35 50,25 C75,35 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C-10,140 -20,70 8,35 C30,10 50,20 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C110,140 120,70 92,35 C70,10 50,20 50,150 Z" fill="url(#bqMed)"/>
@@ -106,7 +128,7 @@
   </g>
 
   <!-- TULIP 6 (Front Center Hero Bloom) -->
-  <g transform="translate(255, 180) scale(1.05)" filter="url(#bqGlow)">
+  <g transform="translate(255, 180) scale(1.05)" filter="url(#bqFlowerShadow)">
     <path d="M50,150 C10,90 25,35 50,25 C75,35 90,90 50,150 Z" fill="url(#bqDark)"/>
     <path d="M50,150 C-15,138 -20,68 8,32 C30,8 50,18 50,150 Z" fill="url(#bqMed)"/>
     <path d="M50,150 C115,138 120,68 92,32 C70,8 50,18 50,150 Z" fill="url(#bqMed)"/>

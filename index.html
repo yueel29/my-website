@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=section-tulip-patterns">
 </head>
 <body>
 
@@ -95,6 +95,11 @@
   <section class="hero-section" id="hero">
     <div class="hero-glow-1"></div>
     <div class="hero-glow-2"></div>
+    <div class="hero-tulip-backdrop" aria-hidden="true">
+      <img src="images/decorations/purple-tulip.svg" alt="" class="hero-tulip-decoration hero-tulip-decoration-left">
+      <img src="images/decorations/purple-tulip.svg" alt="" class="hero-tulip-decoration hero-tulip-decoration-right">
+      <img src="images/decorations/tulip-corner.svg" alt="" class="hero-tulip-decoration hero-tulip-decoration-corner">
+    </div>
 
     <div class="container hero-grid">
       <!-- Left Content Column -->
@@ -196,7 +201,7 @@
             <img src="images/decorations/tulip-corner.svg" alt="Corner Decoration" class="corner-tulip bottom-right">
 
             <div class="profile-img-container" data-lightbox data-img-src="images/photos/profile.svg" data-title="Merry Rose Ann Estrella">
-              <img src="images/photos/m1.jpg" alt="Merry Rose Ann Estrella" class="profile-img">
+              <img src="images/photos/m14.jpg" alt="Merry Rose Ann Estrella" class="profile-img">
             </div>
 
           </div>
@@ -328,12 +333,17 @@
     <section class="photo-animation-dialog" id="photo-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="photo-animation-title" tabindex="-1">
       <header class="photo-animation-header">
         <div>
-          <p class="photo-animation-eyebrow">A little gallery of us</p>
+          <p class="photo-animation-eyebrow">A little gallery of my baby</p>
           <h2 id="photo-animation-title">20 Moments With My Baby</h2>
         </div>
         <button class="photo-animation-close" id="photo-animation-close" type="button" aria-label="Close photo animation">×</button>
       </header>
-      <div class="photo-animation-stage" id="photo-animation-stage" role="group" aria-label="Twenty floating photos">
+      <div class="photo-animation-stage" id="photo-animation-stage" role="group" aria-label="Twenty photos hanging on strings">
+        <div class="photo-animation-clotheslines" aria-hidden="true">
+          <span class="photo-animation-clothesline photo-animation-clothesline-one"></span>
+          <span class="photo-animation-clothesline photo-animation-clothesline-two"></span>
+          <span class="photo-animation-clothesline photo-animation-clothesline-three"></span>
+        </div>
         <div class="photo-animation-garden" aria-hidden="true">
           <img class="photo-animation-tulip photo-animation-tulip-one" src="images/decorations/purple-tulip.svg" alt="">
           <img class="photo-animation-tulip photo-animation-tulip-two" src="images/decorations/purple-tulip.svg" alt="">
@@ -351,7 +361,7 @@
         </div>
       </div>
       <footer class="photo-animation-footer">
-        <p>Every little moment, floating around my heart.</p>
+        <p>Every little moment, hanging close to my heart.</p>
         <button class="photo-animation-motion-toggle" id="photo-animation-motion-toggle" type="button" aria-pressed="false">Pause Motion</button>
       </footer>
     </section>
@@ -729,6 +739,6 @@
   <!-- Scripts -->
   <script src="js/petals.js"></script>
   <script src="js/music.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=tulip-background"></script>
 </body>
 </html>
