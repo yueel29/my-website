@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
           musicPlayer.pause();
           updateMusicControl();
           if (musicError) {
-            musicError.textContent = 'This browser could not play images/always.mp4. Check support for this audio format.';
+            musicError.textContent = 'This browser could not play images/tanging hiling.mp4. Check support for this audio format.';
           }
           console.error('Background music playback failed:', error);
         });
