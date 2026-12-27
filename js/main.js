@@ -515,6 +515,50 @@ document.addEventListener('DOMContentLoaded', () => {
     updateAssetsNote();
   }
 
+  const heartPhotoGrid = document.getElementById('heart-photo-grid');
+  if (heartPhotoGrid) {
+    const totalHeartPhotos = 13;
+
+    for (let index = 1; index <= totalHeartPhotos; index += 1) {
+      const photoPath = `images/photos/us${index}.jpg`;
+      const tile = document.createElement('figure');
+      tile.className = 'heart-photo-tile';
+      tile.dataset.lightbox = '';
+      tile.dataset.imgSrc = photoPath;
+      tile.dataset.title = `Our Moment ${index}`;
+      tile.setAttribute('role', 'button');
+      tile.tabIndex = 0;
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.setAttribute('aria-label', `View our photo ${index}`);
+
+      const image = document.createElement('img');
+      image.alt = `Our photo ${index}`;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('load', () => {
+        tile.classList.add('has-photo');
+      }, { once: true });
+      image.addEventListener('error', () => {
+        tile.removeAttribute('data-lightbox');
+        tile.removeAttribute('data-img-src');
+        tile.removeAttribute('role');
+        tile.removeAttribute('tabindex');
+        tile.removeAttribute('aria-haspopup');
+        tile.setAttribute('aria-label', `Add ${photoPath} to show this photo`);
+        image.remove();
+      }, { once: true });
+
+      const placeholder = document.createElement('span');
+      placeholder.className = 'heart-photo-placeholder';
+      placeholder.textContent = `Add us${index}.jpg`;
+      placeholder.setAttribute('aria-hidden', 'true');
+
+      tile.append(image, placeholder);
+      heartPhotoGrid.appendChild(tile);
+      image.src = photoPath;
+    }
+  }
+
   // 6. Lightbox Modal
   const lightbox = document.getElementById('lightbox-modal');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -567,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     el.addEventListener('click', showLightbox);
 
-    if (el.classList.contains('food-photo') || el.classList.contains('carousel-slide')) {
+    if (el.classList.contains('food-photo') || el.classList.contains('carousel-slide') || el.classList.contains('heart-photo-tile')) {
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

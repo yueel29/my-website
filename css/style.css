@@ -2543,11 +2543,20 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
   position: relative;
 }
 
+.heart-section {
+  padding: 100px 0;
+  background: var(--grad-section-light);
+  position: relative;
+  --section-corner-position: left -30px bottom -28px;
+  --section-bloom-position: right 4% top 5%;
+}
+
 .about-section,
 .carousel-section,
 .video-section,
 .reasons-section,
 .memories-section,
+.heart-section,
 .letter-section,
 .footer-section {
   isolation: isolate;
@@ -2580,6 +2589,7 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
 .video-section::before,
 .reasons-section::before,
 .memories-section::before,
+.heart-section::before,
 .letter-section::before {
   position: absolute;
   z-index: -2;
@@ -2596,6 +2606,7 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
 .video-section::after,
 .reasons-section::after,
 .memories-section::after,
+.heart-section::after,
 .letter-section::after,
 .footer-section::after {
   position: absolute;
@@ -2631,6 +2642,107 @@ p, li, button, a, .nickname-pill, .timeline-date, .carousel-date-badge {
     clamp(78px, 10vw, 132px),
     190px 190px;
   opacity: 0.22;
+}
+
+.heart-photo-grid {
+  display: grid;
+  width: min(100%, 800px);
+  aspect-ratio: 1.3;
+  margin: 0 auto;
+  padding: 10px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 9px);
+}
+
+.heart-photo-tile {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #ead8fb);
+  box-shadow: 0 8px 20px rgba(60, 9, 108, 0.2);
+  cursor: pointer;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.heart-photo-tile:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.heart-photo-tile:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.heart-photo-tile:hover,
+.heart-photo-tile:focus-visible {
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 12px 28px rgba(60, 9, 108, 0.32);
+  transform: scale(1.07) rotate(0);
+}
+
+.heart-photo-tile:focus-visible {
+  outline: 3px solid var(--accent-deep-purple);
+  outline-offset: 3px;
+}
+
+.heart-photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.heart-photo-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  place-items: center;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.95), transparent 48%),
+    linear-gradient(145deg, #f7edff, #dfc3f2);
+  color: var(--purple-royal);
+  font-size: clamp(0.55rem, 1.1vw, 0.78rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.heart-photo-tile.has-photo .heart-photo-placeholder {
+  display: none;
+}
+
+.heart-photo-tile:nth-child(1) { grid-area: 1 / 2 / 2 / 4; }
+.heart-photo-tile:nth-child(2) { grid-area: 1 / 6 / 2 / 8; }
+.heart-photo-tile:nth-child(3) { grid-area: 2 / 1 / 3 / 2; }
+.heart-photo-tile:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
+.heart-photo-tile:nth-child(5) { grid-area: 2 / 4 / 3 / 6; }
+.heart-photo-tile:nth-child(6) { grid-area: 2 / 6 / 3 / 9; }
+.heart-photo-tile:nth-child(7) { grid-area: 3 / 2 / 4 / 4; }
+.heart-photo-tile:nth-child(8) { grid-area: 3 / 4 / 4 / 6; }
+.heart-photo-tile:nth-child(9) { grid-area: 3 / 6 / 4 / 8; }
+.heart-photo-tile:nth-child(10) { grid-area: 4 / 3 / 5 / 4; }
+.heart-photo-tile:nth-child(11) { grid-area: 4 / 4 / 5 / 6; }
+.heart-photo-tile:nth-child(12) { grid-area: 4 / 6 / 5 / 7; }
+.heart-photo-tile:nth-child(13) { grid-area: 5 / 4 / 6 / 6; }
+
+.heart-photo-note {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.heart-photo-note code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(123, 44, 191, 0.08);
+  color: var(--purple-royal);
 }
 
 .envelope-stage {
